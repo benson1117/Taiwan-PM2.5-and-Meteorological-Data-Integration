@@ -1,0 +1,135 @@
+{
+  "data_path": "../data/processed/pm25_weather_all_clean.parquet",
+  "num_rows": 64,
+  "num_features": 13,
+  "features": [
+    "TEMP",
+    "RH",
+    "WDSD",
+    "WDIR",
+    "H_1R",
+    "WDIR_sin",
+    "WDIR_cos",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos"
+  ],
+  "splits": {
+    "stations": {
+      "train": 44,
+      "val": 9,
+      "test": 11
+    },
+    "rows": {
+      "train": 44,
+      "val": 9,
+      "test": 11
+    }
+  },
+  "results": {
+    "Ridge": {
+      "best_params": {
+        "model__alpha": 100
+      },
+      "cv_rmse": 7.8199,
+      "Val": {
+        "MAE": 7.184,
+        "RMSE": 7.9306,
+        "R2": 0.203
+      },
+      "Test": {
+        "MAE": 6.0834,
+        "RMSE": 7.755,
+        "R2": 0.1954
+      }
+    },
+    "Lasso": {
+      "best_params": {
+        "model__alpha": 0.001
+      },
+      "cv_rmse": 9.068,
+      "Val": {
+        "MAE": 6.4757,
+        "RMSE": 7.3313,
+        "R2": 0.3189
+      },
+      "Test": {
+        "MAE": 6.0196,
+        "RMSE": 8.0732,
+        "R2": 0.128
+      }
+    },
+    "ElasticNet": {
+      "best_params": {
+        "model__alpha": 0.001,
+        "model__l1_ratio": 0.05
+      },
+      "cv_rmse": 9.0487,
+      "Val": {
+        "MAE": 6.4753,
+        "RMSE": 7.3304,
+        "R2": 0.3191
+      },
+      "Test": {
+        "MAE": 6.0171,
+        "RMSE": 8.0697,
+        "R2": 0.1288
+      }
+    },
+    "HGBR": {
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "max_iter": 200
+      },
+      "cv_rmse": 8.1375,
+      "Val": {
+        "MAE": 8.6083,
+        "RMSE": 10.4607,
+        "R2": -0.3867
+      },
+      "Test": {
+        "MAE": 7.1919,
+        "RMSE": 9.6119,
+        "R2": -0.2361
+      }
+    },
+    "Baseline-Mean": {
+      "Val": {
+        "MAE": 7.8889,
+        "RMSE": 9.0,
+        "R2": -0.0264
+      },
+      "Test": {
+        "MAE": 7.1818,
+        "RMSE": 8.9392,
+        "R2": -0.0691
+      }
+    }
+  },
+  "ranking_by_test_rmse": [
+    [
+      "Ridge",
+      7.755
+    ],
+    [
+      "ElasticNet",
+      8.0697
+    ],
+    [
+      "Lasso",
+      8.0732
+    ],
+    [
+      "Baseline-Mean",
+      8.9392
+    ],
+    [
+      "HGBR",
+      9.6119
+    ]
+  ]
+}

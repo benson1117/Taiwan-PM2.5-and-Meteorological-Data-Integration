@@ -1,0 +1,3 @@
+﻿model,val_MAE,val_RMSE,val_R2,test_MAE,test_RMSE,test_R2,cv_RMSE(train_only),train_size,val_size,test_size,ts
+LinearReg,5.1023,6.3071,0.4119,6.1547,7.0298,-0.0108,7.131,42,12,10,2025-10-20 02:10:07
+RandomForest,7.5072,8.9837,-0.1932,5.2007,6.0202,0.2587,7.4177,42,12,10,2025-10-20 02:10:09
